@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/iesl/fair-matching",
+  "commit": "d91d907fc6313fa9d4e3a1839eb384c59279ba64",
+  "directory": "data/midl",
+  "files": {
+    "covs.npy": {"size": 1072, "git_blob_sha1": "8ceba994c8aaf2114036cbb0bd8cd181388591be"},
+    "loads-lb.npy": {"size": 1544, "git_blob_sha1": "a8c274d2355c4e972d5a5718d6c7628b5c0df158"},
+    "loads.npy": {"size": 1544, "git_blob_sha1": "ba074738c830e8b3f01473b77326b5fc6bd132d2"},
+    "scores.npy": {"size": 167216, "git_blob_sha1": "a761ebb82c37b52182df72914dd4dc829f9eea7e"}
+  }
+}

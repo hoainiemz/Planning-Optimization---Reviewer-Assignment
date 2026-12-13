@@ -1,0 +1,9 @@
+# Draft configuration, NOT a finalized benchmark specification.
+dataset: MIDL
+instance_id: midl_b3_k20
+reviews_per_paper: 3
+preprocessing:
+  method: top_k_affinity
+  k: 20
+  conflict_policy: null  # resolve from upstream evidence at M03
+  tie_break: reviewer_id_ascending  # proposed, not yet locked
