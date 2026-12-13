@@ -1,0 +1,11 @@
+# First measured pilot, B01 only. All repetitions use the same seed for runtime stability.
+experiment_id: midl_pilot
+instances:
+  - data/processed/midl_b3_k20
+time_limit_sec: 60
+num_threads: 1
+solvers:
+  - solver_id: B01
+    seeds: [42]
+    repeats: 5
+    params: {}

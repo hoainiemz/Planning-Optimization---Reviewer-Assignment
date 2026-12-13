@@ -1,9 +1,12 @@
-# Draft configuration, NOT a finalized benchmark specification.
+# M03 pilot specification: derived from MIDL, not a verified conflict mask.
 dataset: MIDL
 instance_id: midl_b3_k20
 reviews_per_paper: 3
 preprocessing:
   method: top_k_affinity
   k: 20
-  conflict_policy: null  # resolve from upstream evidence at M03
-  tie_break: reviewer_id_ascending  # proposed, not yet locked
+  score_orientation: reviewer_by_paper
+  exclude_negative_scores: true
+  exclude_nonfinite_scores: true
+  allow_zero_scores: true
+  tie_breaking: reviewer_id_ascending

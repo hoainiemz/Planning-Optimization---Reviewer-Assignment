@@ -1,0 +1,73 @@
+"""Create the M03 processed MIDL instance and verify the saved representation."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+
+import yaml
+
+from src.core.instance import load_instance, save_instance
+from src.datasets.midl import MIDLAdapter, instance_sha256
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def preprocess(raw_dir, config_path, output_root, *, manifest_path=None, force=False):
+    config = yaml.safe_load(Path(config_path).read_text(encoding="utf-8"))
+    adapter = MIDLAdapter() if manifest_path is None else MIDLAdapter(manifest_path)
+    instance, metadata = adapter.preprocess(raw_dir, config)
+    output_root = Path(output_root)
+    output_root.mkdir(parents=True, exist_ok=True)
+    destination = output_root / instance.instance_id
+    if destination.exists() and not force:
+        raise FileExistsError(f"{destination} exists; use --force only to regenerate this instance")
+    # Stage all output and validate before replacing any prior result.
+    with tempfile.TemporaryDirectory(dir=output_root, prefix=".midl-") as tmp:
+        staged = Path(tmp) / "instance"
+        save_instance(instance, staged, metadata)
+        loaded = load_instance(staged)
+        if instance_sha256(loaded) != metadata["instance_content_sha256"]:
+            raise RuntimeError("CSR round-trip content checksum mismatch")
+        meta_path = staged / "metadata.json"
+        saved_meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        saved_meta["instance_npz_sha256"] = hashlib.sha256((staged / "instance.npz").read_bytes()).hexdigest()
+        meta_path.write_text(json.dumps(saved_meta, indent=2, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+        if destination.exists():
+            if not destination.is_dir() or destination.is_symlink():
+                raise ValueError(f"Refusing to replace non-directory/symlink: {destination}")
+            # Retain previous result until new staged directory is ready.
+            backup = Path(tmp) / "previous"
+            destination.rename(backup)
+            try:
+                staged.rename(destination)
+            except BaseException:
+                backup.rename(destination)
+                raise
+        else:
+            staged.rename(destination)
+    return destination, saved_meta
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--raw", type=Path, default=ROOT / "data/raw/midl")
+    parser.add_argument("--config", type=Path, default=ROOT / "configs/datasets/midl.yaml")
+    parser.add_argument("--out", type=Path, default=ROOT / "data/processed", help="Output parent directory")
+    parser.add_argument("--force", action="store_true", help="Regenerate existing processed instance")
+    args = parser.parse_args()
+    path, meta = preprocess(args.raw, args.config, args.out, force=args.force)
+    s = meta["statistics"]
+    print(f"Saved {path}")
+    print(f"N={meta['n_papers']} M={meta['n_reviewers']} b={meta['reviews_per_paper']} E={meta['n_edges']}")
+    print(f"Eligible pairs before top-K: {s['eligible_pairs_before_top_k']}")
+    print(f"Candidate count/paper: {s['candidate_count_per_paper']}")
+    print(f"Isolated reviewers: {len(s['isolated_reviewer_ids'])}")
+    print(f"Insufficient candidate papers: {s['insufficient_candidate_paper_ids']}")
+    print(f"Feasibility status: {s['feasibility_status']}")
+    print(f"Content SHA-256: {meta['instance_content_sha256']}")
+    print("No solver executed; send metadata.json for M03 review.")
+
+
+if __name__ == "__main__":
+    main()

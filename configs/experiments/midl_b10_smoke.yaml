@@ -1,0 +1,10 @@
+experiment_id: midl_b10_smoke
+instances:
+  - data/processed/midl_b3_k20
+time_limit_sec: 60
+num_threads: 1
+solvers:
+  - solver_id: B10
+    seeds: [42]
+    repeats: 1
+    params: {}

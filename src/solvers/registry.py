@@ -21,4 +21,10 @@ class SolverRegistry:
         return tuple(sorted(self._solvers))
 
 
-registry = SolverRegistry()  # intentionally empty until milestone 04
+from src.solvers.b01_ilp import B01ILP
+
+registry = SolverRegistry()
+registry.register("B01", B01ILP)
+
+from src.solvers.b10_maxflow import B10MaxFlow
+registry.register("B10", B10MaxFlow)

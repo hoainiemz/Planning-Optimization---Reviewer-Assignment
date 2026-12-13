@@ -1,0 +1,119 @@
+{
+  "source_commit": "d91d907fc6313fa9d4e3a1839eb384c59279ba64",
+  "arrays": {
+    "covs.npy": {
+      "shape": [
+        118
+      ],
+      "dtype": "int64",
+      "size": 118,
+      "finite": 118,
+      "nan": 0,
+      "posinf": 0,
+      "neginf": 0,
+      "negative": 0,
+      "zero": 0,
+      "positive": 118,
+      "min": 3.0,
+      "max": 3.0,
+      "mean": 3.0,
+      "quantiles": {
+        "0": 3.0,
+        "0.25": 3.0,
+        "0.5": 3.0,
+        "0.75": 3.0,
+        "1": 3.0
+      },
+      "sha256": "259bd95f8c913f09b0de0c0376d6f778abaef01c344986fd29f27b8c8d047ca2"
+    },
+    "loads-lb.npy": {
+      "shape": [
+        177
+      ],
+      "dtype": "int64",
+      "size": 177,
+      "finite": 177,
+      "nan": 0,
+      "posinf": 0,
+      "neginf": 0,
+      "negative": 0,
+      "zero": 0,
+      "positive": 177,
+      "min": 2.0,
+      "max": 2.0,
+      "mean": 2.0,
+      "quantiles": {
+        "0": 2.0,
+        "0.25": 2.0,
+        "0.5": 2.0,
+        "0.75": 2.0,
+        "1": 2.0
+      },
+      "sha256": "e6098ebea1129f14807cc9c1c87f85b8570fb8c96552efe000f0fd4f9ebf8573"
+    },
+    "loads.npy": {
+      "shape": [
+        177
+      ],
+      "dtype": "int64",
+      "size": 177,
+      "finite": 177,
+      "nan": 0,
+      "posinf": 0,
+      "neginf": 0,
+      "negative": 0,
+      "zero": 0,
+      "positive": 177,
+      "min": 4.0,
+      "max": 4.0,
+      "mean": 4.0,
+      "quantiles": {
+        "0": 4.0,
+        "0.25": 4.0,
+        "0.5": 4.0,
+        "0.75": 4.0,
+        "1": 4.0
+      },
+      "sha256": "34386fb038347af663c4f57da990c1665508d037a42fba0f529e542dea987ea0"
+    },
+    "scores.npy": {
+      "shape": [
+        177,
+        118
+      ],
+      "dtype": "float64",
+      "size": 20886,
+      "finite": 20886,
+      "nan": 0,
+      "posinf": 0,
+      "neginf": 0,
+      "negative": 2380,
+      "zero": 6751,
+      "positive": 11755,
+      "min": -1.0,
+      "max": 1.0000000000000027,
+      "mean": 0.051431424221104007,
+      "quantiles": {
+        "0": -1.0,
+        "0.25": 0.0,
+        "0.5": 0.059440334489717375,
+        "0.75": 0.17029665739231678,
+        "1": 1.0000000000000027
+      },
+      "sha256": "63f4e74e4b4a679f223ffb257080b320e1f8b172176b5fc441a546347fa26e47"
+    }
+  },
+  "inferred_dimensions": {
+    "n_papers_from_covs_length": 118,
+    "n_reviewers_from_loads_length": 177,
+    "loads_lb_length": 177,
+    "shape_compatible_orientations": [
+      "reviewer_by_paper"
+    ]
+  },
+  "limitations": [
+    "Dimensions/orientation inferred from array shapes; confirm semantics in upstream code.",
+    "Negative, zero and nonfinite counts are descriptive, not a conflict mask.",
+    "No adapter, candidate selection or benchmark executed."
+  ]
+}
