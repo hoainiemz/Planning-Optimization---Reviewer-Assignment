@@ -1,0 +1,8 @@
+solver_id: B08
+seed: 42
+time_limit_sec: 60
+num_threads: 1
+params:
+  neighborhood_samples: 12
+  cluster_size: 8
+  max_no_improve: 20

@@ -1,0 +1,12 @@
+{
+  "dataset": "ICLR 2018",
+  "repository": "https://github.com/xycforgithub/StrategyProof_Conference_Review",
+  "source_url": "https://raw.githubusercontent.com/xycforgithub/StrategyProof_Conference_Review/master/iclr2018.npz",
+  "provenance": "SHA-256 pinned to user-supplied file; upstream byte identity not independently checked",
+  "n_papers": 911,
+  "n_reviewers": 2435,
+  "size": 20060466,
+  "sha256": "b2bec165c95d96c06c2e7ec1fcdac82344c5bec3933ae7f7b94026c66c2ed157",
+  "mask_conflict_value": 1,
+  "orientation": "reviewer_by_paper"
+}

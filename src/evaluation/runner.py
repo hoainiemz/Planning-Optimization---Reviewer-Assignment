@@ -12,6 +12,7 @@ from pathlib import Path
 from time import monotonic, sleep
 
 import psutil
+import yaml
 from src.core.config import SolverConfig, load_yaml
 from src.core.instance import load_instance
 from src.solvers.registry import registry
@@ -19,6 +20,7 @@ from src.evaluation.worker import write_json, sha256
 from src.evaluation.profiler import sample_tree
 from src.evaluation.metrics import attach_references
 from src.evaluation.aggregate import export_tables
+from src.evaluation.benchmark_policy import filter_benchmark_solvers
 
 POLL_SEC = 0.01
 AUX_TIMEOUT_SEC = 120
@@ -173,6 +175,12 @@ def _environment():
 def run_experiment(config_path, output_dir=None):
     config_path = Path(config_path)
     settings = load_yaml(config_path)
+    # Loại hai baseline ngay trước lập lịch, kể cả YAML cũ hoặc real-world.
+    settings['solvers'], skipped = filter_benchmark_solvers(settings['solvers'])
+    if not settings['solvers']:
+        raise ValueError('No active solvers remain after benchmark policy (B02/B03 excluded)')
+    if skipped:
+        print(f'Benchmark policy: skipped {", ".join(skipped)} (not evaluated)', flush=True)
     name = _safe_id(settings['experiment_id'])
     # Validate toàn bộ config và checksum trước khi bắt đầu bất kỳ run nào.
     instances = []
@@ -213,7 +221,15 @@ def run_experiment(config_path, output_dir=None):
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     output = Path(output_dir or Path('results') / name / stamp).resolve()
     output.mkdir(parents=True, exist_ok=False)
-    (output / 'experiment_config.yaml').write_bytes(config_path.read_bytes())
+    # Lưu cấu hình thực chạy, đồng thời giữ bản gốc nếu đã áp dụng bộ lọc.
+    if skipped:
+        (output / 'requested_experiment_config.yaml').write_bytes(config_path.read_bytes())
+        (output / 'experiment_config.yaml').write_text(
+            yaml.safe_dump(settings, sort_keys=False, allow_unicode=True), encoding='utf-8')
+        write_json(output / 'benchmark_policy.json', dict(exclusion_rule='unconditional',
+                   skipped_requested_solvers=skipped))
+    else:
+        (output / 'experiment_config.yaml').write_bytes(config_path.read_bytes())
     write_json(output / 'environment.json', _environment())
     records = []
     total = len(instances)*len(jobs)

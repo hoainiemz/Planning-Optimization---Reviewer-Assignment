@@ -1,0 +1,8 @@
+# Synthetic v2; có thể đổi scenario, N, M, b, K, seed qua CLI.
+scenario: tight
+n_papers: 1000
+n_reviewers: 1000
+b: 4
+# Không đặt k để mỗi scenario dùng mặc định riêng: b+1, 2b, max(b+1,10), max(b+1,50).
+seed: 2027
+params: {}

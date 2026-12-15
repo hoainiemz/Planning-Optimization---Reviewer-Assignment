@@ -1,0 +1,8 @@
+solver_id: B06
+seed: 42
+time_limit_sec: 60
+num_threads: 1
+params:
+  tabu_tenure: 20
+  neighborhood_size: 50
+  max_iterations: 1000

@@ -1,0 +1,10 @@
+solver_id: B07
+seed: 42
+time_limit_sec: 60
+num_threads: 1
+params:
+  initial_temperature: 5.0
+  temperature_step: 0.05
+  attempts_per_assignment: 10
+  accepted_per_assignment: 1
+  stage_cap_multiplier: 5

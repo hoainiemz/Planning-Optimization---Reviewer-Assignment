@@ -1,0 +1,9 @@
+dataset: AAMAS2021
+instance_id: aamas2021_pc_b4_eligible
+reviews_per_paper: 4
+preprocessing:
+  reviewer_role: pc
+  eligible_bids: ['yes', 'maybe']
+  missing_bid: exclude
+  insufficient_papers: drop_and_record
+  candidate_order: reviewer_id_ascending

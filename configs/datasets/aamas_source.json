@@ -1,0 +1,21 @@
+{
+  "dataset": "AAMAS 2021",
+  "source_page": "https://preflib.github.io/PrefLib-Jekyll/dataset/00037",
+  "n_papers": 526,
+  "roles": {
+    "pc": 596,
+    "spc": 71
+  },
+  "files": {
+    "00037-00000003.cat": {
+      "size": 1709801,
+      "sha256": "8549b841b2505ae8ee72a32d5563eb612c80e24185bc536d9a7ef83fb81672d7",
+      "source_url": "https://raw.githubusercontent.com/PrefLib/PrefLib-Data/main/datasets/00037%20-%20aamas/00037-00000003.cat"
+    },
+    "00037-00000003.csv": {
+      "size": 259507,
+      "sha256": "338c02d78fb29be992eb28e5577c05a24bc6ac2ff43cb648e8fe2c47f21817ae",
+      "source_url": "https://raw.githubusercontent.com/PrefLib/PrefLib-Data/main/datasets/00037%20-%20aamas/00037-00000003.csv"
+    }
+  }
+}
