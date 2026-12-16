@@ -1,0 +1,69 @@
+experiment_id: syn_overlap_n10000_m10000_b15_k38_s2027_all_baselines
+instances:
+- data/processed/syn_overlap_n10000_m10000_b15_k38_s2027
+time_limit_sec: 180.0
+num_threads: 1
+solvers:
+- solver_id: B01
+  seeds:
+  - 42
+  repeats: 5
+  params: {}
+- solver_id: B04
+  seeds:
+  - 42
+  repeats: 5
+  params: {}
+- solver_id: B05
+  seeds:
+  - 42
+  repeats: 5
+  params: {}
+- solver_id: B06
+  seeds:
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  repeats: 1
+  params:
+    tabu_tenure: 20
+    neighborhood_size: 50
+    max_iterations: 1000
+- solver_id: B07
+  seeds:
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  repeats: 1
+  params:
+    initial_temperature: 5.0
+    temperature_step: 0.05
+    attempts_per_assignment: 10
+    accepted_per_assignment: 1
+    stage_cap_multiplier: 5
+- solver_id: B08
+  seeds:
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  repeats: 1
+  params:
+    neighborhood_samples: 12
+    cluster_size: 8
+    max_no_improve: 20
+- solver_id: B09
+  seeds:
+  - 42
+  repeats: 5
+  params: {}
+- solver_id: B10
+  seeds:
+  - 42
+  repeats: 5
+  params: {}

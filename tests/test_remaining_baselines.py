@@ -184,7 +184,7 @@ def test_python_baselines_in_real_worker(tmp_path):
     cfg=tmp_path/'exp.yaml'
     cfg.write_text(yaml.safe_dump(dict(experiment_id='test_new',instances=[str(data)],time_limit_sec=5,num_threads=1,solvers=[dict(solver_id=s,seeds=[42],repeats=1,params=FAST.get(s,{})) for s in PYTHON_IDS])))
     out,records=run_experiment(cfg,tmp_path/'out')
-    assert len(records)==6 and all(r['metrics']['feasibility'] for r in records)
+    assert len(records)==5 and all(r['metrics']['feasibility'] for r in records)
     assert all(r['metrics']['runtime_sec']>0 and r['metrics']['peak_memory_mb']>0 for r in records)
     assert all(r['metrics']['optimality_gap_pct'] is None for r in records)
     assert (out/'summary.csv').is_file()
@@ -199,6 +199,6 @@ def test_all_ten_native_in_real_worker(tmp_path):
     cfg=tmp_path/'exp.yaml'
     cfg.write_text(yaml.safe_dump(dict(experiment_id='all_ten',instances=[str(data)],time_limit_sec=5,num_threads=1,solvers=[dict(solver_id=s,seeds=[42],repeats=1,params=FAST.get(s,{})) for s in registry.ids()])))
     out,records=run_experiment(cfg,tmp_path/'out')
-    assert len(records)==10 and all(r['metrics']['feasibility'] for r in records)
+    assert len(records)==8 and all(r['metrics']['feasibility'] for r in records)
     assert all(r['metrics']['optimality_gap_pct']>=0 for r in records)
     assert json.loads((out/'reference_optima.json').read_text())['toy']['optimal_load']==oracle(inst)

@@ -1,7 +1,6 @@
-# M03 pilot specification: derived from MIDL, not a verified conflict mask.
 dataset: MIDL
-instance_id: midl_b3_k20
-reviews_per_paper: 3
+instance_id: midl_b11_k20
+reviews_per_paper: 11
 preprocessing:
   method: top_k_affinity
   k: 20

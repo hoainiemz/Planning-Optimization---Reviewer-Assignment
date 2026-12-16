@@ -1,6 +1,6 @@
 """B07: Chown, Cook & Wilding (2018), adapted sampling and cooling."""
 import math
-from src.solvers._assignment_search import SearchSolver, random_initial, relocation
+from src.solvers._assignment_search import SearchSolver, greedy, relocation
 
 
 class B07SimulatedAnnealing(SearchSolver):
@@ -11,9 +11,9 @@ class B07SimulatedAnnealing(SearchSolver):
     def solve(self):
         if not self.begin():
             return
-        # Không có giới hạn supervisor cố định trong đề tài: lấy b reviewer hợp lệ
-        # ngay từ đầu, không cần Monte Carlo repair như bài gốc.
-        state = random_initial(self)
+        # Greedy initialization: lấy b reviewer hợp lệ cho mỗi paper ngay từ đầu,
+        # không cần Monte Carlo repair như bài gốc.
+        state = greedy(self)
         if state is None:
             self.finish(reason='time_budget_initialization')
             return

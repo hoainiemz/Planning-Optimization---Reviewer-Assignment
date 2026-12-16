@@ -1,6 +1,6 @@
 """B06: adaptation of Kolasa & Król (2011), Algorithm 9."""
 from collections import deque
-from src.solvers._assignment_search import SearchSolver, random_initial, relocation, swap, undo
+from src.solvers._assignment_search import SearchSolver, greedy, relocation, swap, undo
 
 
 class B06TabuSearch(SearchSolver):
@@ -9,8 +9,8 @@ class B06TabuSearch(SearchSolver):
     def solve(self):
         if not self.begin():
             return
-        # Random initial solution và bộ nhớ FIFO các nghiệm đã thăm (không phải move tabu).
-        state = random_initial(self)
+        # Greedy initialization; bộ nhớ FIFO các nghiệm đã thăm (không phải move tabu).
+        state = greedy(self)
         if state is None:
             self.finish(reason='time_budget_initialization')
             return

@@ -1,6 +1,6 @@
 dataset: ICLR2018
-instance_id: iclr2018_b4_k20
-reviews_per_paper: 4
+instance_id: iclr2018_b11_k20
+reviews_per_paper: 11
 preprocessing:
   k: 20
   method: top_k_similarity

@@ -1,6 +1,6 @@
 dataset: AAMAS2021
-instance_id: aamas2021_pc_b4_eligible
-reviews_per_paper: 4
+instance_id: aamas2021_pc_b17_eligible
+reviews_per_paper: 17
 preprocessing:
   reviewer_role: pc
   eligible_bids: ['yes', 'maybe']
